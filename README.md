@@ -107,13 +107,6 @@ The existing project documentation reports the following results:
 2. Breiman, L. (2001). Random Forests. *Machine Learning*, 45, 5–32.
 3. Apache Spark documentation: https://spark.apache.org/docs/latest/
 
-## Team
-
-This was developed as a team project.
+## Author
 
 - Mithravinda U
-- Muhammed Nasif CP
-- Mayug B
-- Midhuna
-- Jisto Jose
-- Joel Mathew Saji
