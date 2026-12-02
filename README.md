@@ -1,272 +1,119 @@
-# 🚀 Scalable Sentiment Analysis on Twitter Data Using Apache Spark
+# Scalable Twitter Sentiment Analysis with Apache Spark
 
-A scalable sentiment analysis system that processes large-scale Twitter data using **Apache Spark (PySpark)** and **Machine Learning**. The project uses **TF-IDF** for text feature extraction and **Random Forest** for binary sentiment classification.
+A team project exploring large-scale binary sentiment classification using **Apache Spark (PySpark)** and machine learning. The documented approach uses text preprocessing, TF-IDF feature extraction, and a Random Forest classifier to classify tweets as positive or negative.
 
----
+## Project overview
 
-## 📌 Overview
+Social platforms generate large volumes of unstructured text. This project explores a distributed processing workflow for turning tweet text into features and using those features for sentiment classification.
 
-Social media platforms generate enormous amounts of textual data every day. Analyzing this data manually is difficult because of its size and unstructured nature.
+**Task:** Binary sentiment classification  
+**Dataset:** Sentiment140  
+**Classes:** Positive and negative  
+**Framework:** Apache Spark / PySpark
 
-This project develops a scalable sentiment analysis pipeline capable of processing a large Twitter dataset and classifying tweets into:
+## Dataset
 
-- 🟢 Positive
-- 🔴 Negative
-
-The system combines Natural Language Processing (NLP), distributed data processing, and machine learning using Apache Spark.
-
----
-
-## 🎯 Objectives
-
-- Process a large-scale Twitter dataset efficiently.
-- Perform text preprocessing using PySpark.
-- Convert textual data into numerical features using **TF-IDF**.
-- Train a **Random Forest classifier** for sentiment prediction.
-- Evaluate the model using standard classification metrics.
-- Provide an interactive sentiment analyzer for new text inputs.
-
----
-
-## 🗂️ Dataset
-
-### Sentiment140
-
-The project uses the **Sentiment140 dataset**, containing approximately **1.6 million tweets** labeled with positive or negative sentiment.
-
-**Dataset characteristics:**
+The project uses the Sentiment140 dataset, which contains approximately **1.6 million labelled tweets**.
 
 | Property | Description |
 |---|---|
 | Dataset | Sentiment140 |
-| Approx. Records | 1.6 Million Tweets |
-| Task | Binary Sentiment Classification |
-| Classes | Positive / Negative |
-| Data Type | Twitter Text |
+| Approximate size | 1.6 million tweets |
+| Input | Tweet text |
+| Target | Binary sentiment label |
+| Task | Positive / negative classification |
 
-The dataset was originally introduced by Go, Bhayani, and Huang for large-scale Twitter sentiment classification.
+The original dataset was introduced by Go, Bhayani, and Huang (2009).
 
----
+## Workflow
 
+The project README documents the following pipeline:
 
-# 📊 Dataset
+1. **Load data** using PySpark.
+2. **Preprocess text** through cleaning and tokenization.
+3. **Remove stopwords** to reduce common, low-information terms.
+4. **Extract features** using TF-IDF (HashingTF followed by IDF, as represented in the documented architecture).
+5. **Train a classifier** using Random Forest.
+6. **Evaluate predictions** using accuracy, precision, recall, F1-score, and a confusion matrix.
 
-## Sentiment140
+```text
+Sentiment140 dataset
+        |
+        v
+PySpark data loading
+        |
+        v
+Text cleaning and tokenization
+        |
+        v
+Stopword removal
+        |
+        v
+HashingTF -> IDF (TF-IDF features)
+        |
+        v
+Random Forest classifier
+        |
+        v
+Positive / Negative prediction
+```
 
-The project uses the **Sentiment140** dataset.
-Dataset characteristics:
+## Why Apache Spark?
 
-- Approximately **1.6 million tweets**
-- Binary sentiment classification
-- Positive and negative sentiment classes
-- Text-based social media data
-- Suitable for large-scale sentiment analysis
+- Supports distributed data processing.
+- Provides DataFrame APIs for structured transformations.
+- Includes MLlib tools for machine-learning workflows.
+- Is designed to scale beyond single-machine data processing.
 
-### Dataset Format
+## Why TF-IDF and Random Forest?
 
-The original dataset contains fields such as:
+**TF-IDF** represents text numerically by weighting terms according to their frequency in a tweet and across the corpus.
 
+**Random Forest** combines predictions from multiple decision trees. It is available in Spark MLlib and can be used for binary classification.
 
----
+## Reported evaluation
 
-# 🛠️ Technologies Used
+The existing project documentation reports the following results:
 
-## Big Data
+| Metric | Reported value |
+|---|---:|
+| Accuracy | 66.52% |
+| Precision | 62.54% |
+| Recall | 82.60% |
+| F1-score | 71.18% |
 
-- Apache Spark
-- PySpark
-- Spark MLlib
+### Reported confusion matrix
 
-## Programming
+| Actual \ Predicted | Negative | Positive |
+|---|---:|---:|
+| Negative | 80,455 | 79,120 |
+| Positive | 27,832 | 132,086 |
+
+**Reproducibility note:** These are the values recorded in the project's earlier README. They have not yet been independently reproduced from a fresh notebook run, so they should be treated as *reported results*, not verified benchmark performance.
+
+## Technologies
 
 - Python
-
-## Machine Learning
-
-- Random Forest
+- Apache Spark / PySpark
+- Spark MLlib
 - TF-IDF
-- Binary Classification
-
-## Natural Language Processing
-
-- Text Cleaning
-- Tokenization
-- Stopword Removal
-- Feature Extraction
-
-## Development Environment
-
+- Random Forest
 - Google Colab
 - Google Drive
 
-## Dataset
+## References
 
-- Sentiment140
+1. Go, A., Bhayani, R., & Huang, L. (2009). *Twitter Sentiment Classification using Distant Supervision*. Stanford University.
+2. Breiman, L. (2001). Random Forests. *Machine Learning*, 45, 5–32.
+3. Apache Spark documentation: https://spark.apache.org/docs/latest/
 
----
+## Team
 
+This was developed as a team project.
 
----
-
-# ⚡ Why Apache Spark?
-
-Processing 1.6 million tweets involves a large amount of textual data.
-Apache Spark is suitable for this task because it provides:
-
-- Distributed data processing
-- In-memory computation
-- Scalable machine learning
-- DataFrame-based processing
-- Integration with MLlib
-- Efficient processing of large datasets
-
-Instead of treating the dataset as a small collection of records, Spark provides a framework for processing large-scale data efficiently.
-
----
-
-# 🌳 Why Random Forest?
-
-Random Forest is an ensemble machine learning algorithm that combines multiple decision trees.
-For sentiment classification, it can learn patterns from the numerical TF-IDF representation of tweets.
-Advantages include:
-
-- Handles high-dimensional feature spaces
-- Ensemble-based learning
-- Can model nonlinear relationships
-- Provides robust classification performance
-- Available through Spark MLlib
-
----
-
-# 🔢 TF-IDF
-
-TF-IDF stands for:
-**Term Frequency – Inverse Document Frequency**
-It assigns importance to words based on how frequently they occur in a document and how common they are across documents.
-
-### TF
-
-Term Frequency measures how frequently a word occurs in a document.
-
-### IDF
-
-Inverse Document Frequency reduces the importance of words that appear in many documents.
-
-### TF-IDF
-
-The combination gives a numerical representation of the importance of words.
-Conceptually:
-
-
-
-This converts text into numerical features that can be used by the machine learning model.
-
----
-
-# 📈 Model Evaluation
-
-The trained model was evaluated using:
-
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- Confusion Matrix
-
-## Final Model Results
-
-| MetricScore |            |
-| ----------- | ---------- |
-| Accuracy    | **66.52%** |
-| Precision   | **62.54%** |
-| Recall      | **82.60%** |
-| F1-Score    | **71.18%** |
-
-These results are based on the project's final reported evaluation.
-
----
-
-# 🧮 Confusion Matrix
-
-The model produced the following confusion matrix:
-
-| Actual / PredictedNegativePositive |        |         |
-| ---------------------------------- | ------ | ------- |
-| Negative                           | 80,455 | 79,120  |
-| Positive                           | 27,832 | 132,086 |
-
-## 🏗️ System Architecture
-
-```text
-                 ┌──────────────────────┐
-                 │    Sentiment140      │
-                 │    1.6M Tweets       │
-                 └──────────┬───────────┘
-                            │
-                            ▼
-                 ┌──────────────────────┐
-                 │     Data Loading     │
-                 │      PySpark         │
-                 └──────────┬───────────┘
-                            │
-                            ▼
-                 ┌──────────────────────┐
-                 │  Text Preprocessing  │
-                 │ Cleaning & Tokenizing│
-                 └──────────┬───────────┘
-                            │
-                            ▼
-                 ┌──────────────────────┐
-                 │   Stopword Removal   │
-                 └──────────┬───────────┘
-                            │
-                            ▼
-                 ┌──────────────────────┐
-                 │      HashingTF       │
-                 └──────────┬───────────┘
-                            │
-                            ▼
-                 ┌──────────────────────┐
-                 │        IDF           │
-                 │       TF-IDF         │
-                 └──────────┬───────────┘
-                            │
-                            ▼
-                 ┌──────────────────────┐
-                 │   Random Forest      │
-                 │     Classifier       │
-                 └──────────┬───────────┘
-                            │
-                            ▼
-                 ┌──────────────────────┐
-                 │ Sentiment Prediction │
-                 └──────────┬───────────┘
-                            │
-                    ┌───────┴────────┐
-                    ▼                ▼
-               🟢 Positive       🔴 Negative
----
-
-
-## 📚 References
-Go, A., Bhayani, R., & Huang, L. (2009).
-Twitter Sentiment Classification using Distant Supervision.
-Stanford University.
-Breiman, L. (2001).
-Random Forests.
-Machine Learning, 45, 5–32.
-Apache Spark Documentation.
-Spark MLlib – Machine Learning Library.
-Sentiment140 Dataset.
-A large-scale dataset for sentiment analysis of Twitter data.
-
-----
-
-## 👥 Team Members
-MITHRAVINDA U
-MUHAMMED NASIF CP
-MAYUG B
-MIDHUNA
-JISTO JOSE
-JOEL MATHEW SAJI
-----
+- Mithravinda U
+- Muhammed Nasif CP
+- Mayug B
+- Midhuna
+- Jisto Jose
+- Joel Mathew Saji
